@@ -1,0 +1,43 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Release
+        if: contains(github.event.head_commit.message, '[release]')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: ScaleMate v1.0
+          body: |
+            First release of ScaleMate, a plain-Java Android app for Renpho-style Bluetooth body-composition scales.
+
+            - BLE scanning and connection for the QN, 0x55aa and MorphoScan (R-MSC02/R-MSC04) families
+            - Guest-mode sessions: your profile is sent per weigh-in, nothing is stored on the scale
+            - Local readings history with weight, BMI, body fat, muscle, water and BMR
+            - Body-composition math ported from the community-reverse-engineered ES-CS20M formulas
+
+            Note: the R-MSC02 unlock handshake was not community-confirmed at time of writing; ScaleMate tries the R-MSC04 handshake as the best available shot.
+          files: app/build/outputs/apk/debug/*.apk
