@@ -314,7 +314,7 @@ public final class ScaleSession {
             x55Protocol = new X55Preload(
                     X55aaProtocol.buildSetTimeCommand(now, offset),
                     X55aaProtocol.buildDisplayUnitCommand(profile.x55aaUnitCode()),
-                    X55aaProtocol.buildGuestProfileCommand([link removed], profile.age,
+                    X55aaProtocol.buildGuestProfileCommand(profile.sexType, profile.age,
                             profile.heightM, profile.athlete, 70f));
         }
     }
@@ -460,7 +460,7 @@ public final class ScaleSession {
                         && vendor == (QnProtocol.DEFAULT_VENDOR & 0xFF)) {
                     if (!profileSent) {
                         profileSent = true;
-                        send(QnProtocol.buildUserProfileCommand(profile.sex.value,
+                        send(QnProtocol.buildUserProfileCommand(profile.sexType.value,
                                 profile.age, profile.heightM, profile.athlete, 0x04));
                     }
                 }
@@ -502,7 +502,7 @@ public final class ScaleSession {
             r.bodyFat = f.bodyFat;
         } else if (r.resistance != null) {
             r.bodyFat = (float) BodyMath.calculateBodyFat(r.weightKg, profile.heightM,
-                    profile.age, [link removed], f.r1 != 0 ? f.r1 : f.r2, profile.athlete);
+                    profile.age, profile.sexType, f.r1 != 0 ? f.r1 : f.r2, profile.athlete);
         }
         fillDerived(r);
         send(QnProtocol.buildEndMeasurementCommand(vendor));
@@ -529,7 +529,7 @@ public final class ScaleSession {
             int res = f.r1 != 0 ? f.r1 : f.r2;
             r.resistance = res;
             r.bodyFat = (float) BodyMath.calculateBodyFat(r.weightKg, profile.heightM,
-                    profile.age, [link removed], res, profile.athlete);
+                    profile.age, profile.sexType, res, profile.athlete);
         }
         fillDerived(r);
         send(QnProtocol.buildEndMeasurementCommand(vendor));
@@ -558,7 +558,7 @@ public final class ScaleSession {
                     if (m.resistance > 0) {
                         r.resistance = m.resistance;
                         r.bodyFat = (float) BodyMath.calculateBodyFat(r.weightKg,
-                                profile.heightM, profile.age, [link removed],
+                                profile.heightM, profile.age, profile.sexType,
                                 m.resistance, profile.athlete);
                     }
                     fillDerived(r);
@@ -591,9 +591,9 @@ public final class ScaleSession {
     private void fillDerived(ReadingsDb.Reading r) {
         if (r.bmi == null) r.bmi = (float) BodyMath.bmi(r.weightKg, profile.heightM);
         if (r.bodyFat == null || r.bodyFat <= 0) return;
-        if (r.muscle == null) r.muscle = (float) BodyMath.muscleMass(r.weightKg, [link removed], r.bodyFat);
-        if (r.water == null) r.water = (float) BodyMath.bodyWater([link removed], r.bodyFat);
-        if (r.bone == null) r.bone = (float) BodyMath.boneMass(r.weightKg, [link removed], r.bodyFat);
+        if (r.muscle == null) r.muscle = (float) BodyMath.muscleMass(r.weightKg, profile.sexType, r.bodyFat);
+        if (r.water == null) r.water = (float) BodyMath.bodyWater(profile.sexType, r.bodyFat);
+        if (r.bone == null) r.bone = (float) BodyMath.boneMass(r.weightKg, profile.sexType, r.bodyFat);
     }
 
     private static String hex(byte[] b) {
