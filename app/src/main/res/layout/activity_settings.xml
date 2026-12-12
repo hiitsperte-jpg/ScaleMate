@@ -24,7 +24,7 @@
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:hint="Sex">
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                    android:id="@+id/sex"
+                    android:id="@+id/sexInput"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -78,4 +78,5 @@
                 android:text="The scale runs in guest mode: your profile is sent per weigh-in, nothing is stored on the scale, and the official Renpho app keeps working. History stays on this phone only." />
         </LinearLayout>
     </ScrollView>
+
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

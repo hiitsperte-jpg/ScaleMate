@@ -27,10 +27,10 @@ public class SettingsActivity extends AppCompatActivity {
         }
 
         ScaleProfile p = ScaleProfile.load(this);
-        AutoCompleteTextView sex = findViewById([link removed]);
+        AutoCompleteTextView sex = findViewById(R.id.sexInput);
         sex.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1,
                 new String[]{"male", "female"}));
-        sex.setText([link removed] == Sex.FEMALE ? "female" : "male", false);
+        sex.setText(p.sexType == Sex.FEMALE ? "female" : "male", false);
 
         EditText age = findViewById(R.id.age);
         age.setText(String.valueOf(p.age));

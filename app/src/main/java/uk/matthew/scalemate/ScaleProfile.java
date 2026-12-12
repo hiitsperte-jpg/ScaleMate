@@ -6,14 +6,14 @@ import android.content.SharedPreferences;
 /** User profile + unit, stored in SharedPreferences. */
 public final class ScaleProfile {
 
-    public final Sex sex;
+    public final Sex sexType;
     public final int age;
     public final double heightM; // metres, exact
     public final boolean athlete;
     public final String unit;    // "kg", "lb", "stlb", "st"
 
     private ScaleProfile(Sex sex, int age, double heightM, boolean athlete, String unit) {
-        [link removed] = sex; this.age = age; this.heightM = heightM;
+        this.sexType = sex; this.age = age; this.heightM = heightM;
         this.athlete = athlete; this.unit = unit;
     }
 
