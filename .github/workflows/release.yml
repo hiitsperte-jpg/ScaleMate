@@ -25,6 +25,9 @@ jobs:
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
 
+      - name: Package source zip
+        run: git archive --format=zip --output "${GITHUB_REPOSITORY#*/}-src.zip" HEAD
+
       - name: Release
         if: contains(github.event.head_commit.message, '[release]')
         uses: softprops/action-gh-release@v2
@@ -40,4 +43,6 @@ jobs:
             - Body-composition math ported from the community-reverse-engineered ES-CS20M formulas
 
             Note: the R-MSC02 unlock handshake was not community-confirmed at time of writing; ScaleMate tries the R-MSC04 handshake as the best available shot.
-          files: app/build/outputs/apk/debug/*.apk
+          files: |
+            app/build/outputs/apk/debug/*.apk
+            *-src.zip
